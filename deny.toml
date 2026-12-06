@@ -1,0 +1,12 @@
+# Only the advisories check is used in CI (`cargo deny check advisories`).
+[advisories]
+ignore = [
+    # Unmaintained crate without a maintained drop-in. No expiry: the advisory
+    # is older than any sensible window. Revisit when replacing daemonize.
+    { id = "RUSTSEC-2025-0069", reason = "daemonize is unmaintained; no replacement chosen yet" },
+
+    # curve25519-dalek 4.x AVX-512 (IFMA) scalar multiplication bug, fixed in 5.1.0.
+    # The AVX-512 backend in 4.x is only compiled on nightly; wgd builds on stable.
+    # Blocked on gotatun 0.10.3 pinning x25519-dalek 2 (5.x needs x25519-dalek 3).
+    { id = "RUSTSEC-2026-0620", expiry = "P90D", reason = "AVX-512 backend is nightly-only; blocked on gotatun -> x25519-dalek 3" },
+]
